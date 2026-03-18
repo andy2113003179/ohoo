@@ -1,0 +1,54 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* 不用 -webkit-app-region，改用 JS 拖动，这样整窗任意位置可拖且点击角色仍可播放音效 */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  cursor: move;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+#character {
+  max-width: 160px;
+  max-height: 160px;
+  object-fit: contain;
+  pointer-events: auto;
+  user-select: none;
+  transition: transform 0.12s ease-out;
+}
+
+#character.click-scale {
+  animation: scalePop 0.25s ease-out;
+}
+
+#character.click-shake {
+  animation: shake 0.35s ease-out;
+}
+
+@keyframes scalePop {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.88); }
+  70% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:;">
+  <title></title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; }
+    .stage {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .pop {
+      position: fixed;
+      width: 160px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      left: var(--start-x, 50%);
+      top: var(--start-y, 50%);
+      transform: translate(-50%, -50%) scale(0.3);
+      animation: flyToCenter 2s ease-out forwards;
+    }
+    .pop img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .pop .placeholder {
+      font-size: 72px;
+      line-height: 1;
+      opacity: 0.9;
+    }
+    @keyframes flyToCenter {
+      0% {
+        left: var(--start-x);
+        top: var(--start-y);
+        transform: translate(-50%, -50%) scale(0.25);
+        opacity: 1;
+      }
+      50% {
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(1.05);
+        opacity: 1;
+      }
+      85% {
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+      100% {
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="pop" id="content">
+      <span class="placeholder">♥</span>
+    </div>
+  </div>
+  <script src="click-effect.js"></script>
+</body>
+</html>

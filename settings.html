@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:;">
+  <title>设置</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <span class="logo">🐾</span>
+      <h1>桌面宠物</h1>
+      <p class="subtitle">选择皮肤与音效</p>
+    </header>
+
+    <section class="card">
+      <h2>角色皮肤</h2>
+      <div id="character-list" class="skin-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>点击音效</h2>
+      <div id="sound-list" class="sound-list"></div>
+    </section>
+  </div>
+  <script src="settings.js"></script>
+</body>
+</html>
